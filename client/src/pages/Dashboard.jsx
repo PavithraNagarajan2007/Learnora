@@ -135,40 +135,42 @@ function Dashboard() {
   };
 
   // Calculate reminder status
-  const getReminderStatus = (session) => {
-    if (session.status === "Completed") {
-      return "Completed";
-    }
+  
+const getReminderStatus = (session) => {
+  if (session.status === "Completed") {
+    return "Completed";
+  }
 
-    const datePart = String(session.studyDate).slice(0, 10);
-    const [year, month, day] = datePart.split("-").map(Number);
-    const [hours, minutes] = session.reminderTime.split(":").map(Number);
+  const datePart = String(session.studyDate).slice(0, 10);
+  const today = getToday();
 
-    const reminder = new Date(
-      year,
-      month - 1,
-      day,
-      hours,
-      minutes,
-      0
-    );
-
-    const now = new Date(currentTime);
-
-    if (Number.isNaN(reminder.getTime())) {
-      return "Upcoming";
-    }
-
-    if (reminder.getTime() > now.getTime()) {
-      return "Upcoming";
-    }
-
-    if (reminder.toDateString() === now.toDateString()) {
-      return "Due Now";
-    }
-
+  if (datePart < today) {
     return "Overdue";
-  };
+  }
+
+  if (datePart > today) {
+    return "Upcoming";
+  }
+
+  const [hours, minutes] = String(session.reminderTime)
+    .split(":")
+    .map(Number);
+
+  if (Number.isNaN(hours) || Number.isNaN(minutes)) {
+    return "Upcoming";
+  }
+
+  const now = new Date();
+
+  if (
+    now.getHours() > hours ||
+    (now.getHours() === hours && now.getMinutes() >= minutes)
+  ) {
+    return "Due Now";
+  }
+
+  return "Upcoming";
+};
 
   // Today's sessions
   const todaySessions = sessions.filter(
@@ -335,10 +337,17 @@ function Dashboard() {
                   <p>
                     {session.reminderTime} · {session.duration} minutes
                   </p>
+<div>
+  <span className="status">
+    {session.status || "Pending"}
+  </span>
 
-                  <span className="status">
-                    {getReminderStatus(session)}
-                  </span>
+  {session.status !== "Completed" && (
+    <span className="status">
+      {getReminderStatus(session)}
+    </span>
+  )}
+</div>
                 </div>
 
                 <div className="session-actions">
@@ -374,62 +383,72 @@ function Dashboard() {
             ))
           )}
 
-        </section>
+{/* All Study Sessions */}
+<section className="sessions-section">
+  <h3>All Study Sessions</h3>
 
-        {/* All Study Sessions */}
-        <section className="sessions-section">
+  {sessions.length === 0 ? (
+    <p className="empty-state">
+      Your study planner is empty.
+    </p>
+  ) : (
+    sessions.map((session) => (
+      <div className="session-card" key={session._id}>
+        <div className="session-info">
+          <h4>{session.subject} – {session.topic}</h4>
 
-          <h3>All Study Sessions</h3>
+          <p>
+            {new Date(session.studyDate).toLocaleDateString()}
+            {" · "}
+            {session.duration} minutes
+          </p>
+        </div>
 
-          {sessions.length === 0 ? (
-            <p className="empty-state">
-              Your study planner is empty.
-            </p>
-          ) : (
-            sessions.map((session) => (
-              <div className="session-card" key={session._id}>
+        <div className="session-actions">
+       <div>
+  <span className="status">
+    {session.status || "Pending"}
+  </span>
 
-                <div className="session-info">
-                  <h4>
-                    {session.subject} – {session.topic}
-                  </h4>
+  {session.status !== "Completed" && (
+    <span className="status">
+      {getReminderStatus(session)}
+    </span>
+  )}
+</div>
 
-                  <p>
-                    {new Date(session.studyDate).toLocaleDateString()}
-                    {" · "}
-                    {session.duration} minutes
-                  </p>
-                </div>
+          <button
+            type="button"
+            className="complete-button"
+            onClick={() => updateStatus(session)}
+          >
+            {session.status === "Completed"
+              ? "Undo"
+              : "Mark Completed"}
+          </button>
 
-                <div className="session-actions">
+          <button
+            type="button"
+            className="edit-button"
+            onClick={() => navigate(`/edit-session/${session._id}`)}
+          >
+            Edit
+          </button>
 
-                  <span className={`status ${session.status.toLowerCase()}`}>
-                    {session.status}
-                  </span>
+          <button
+            type="button"
+            className="delete-button"
+            onClick={() => deleteSession(session._id)}
+          >
+            Delete
+          </button>
+        </div>
+      </div>
+    ))
+  )}
+</section>
 
-                  <button
-                    className="edit-button"
-                    onClick={() =>
-                      navigate(`/edit-session/${session._id}`)
-                    }
-                  >
-                    Edit
-                  </button>
-
-                  <button
-                    className="delete-button"
-                    onClick={() => deleteSession(session._id)}
-                  >
-                    Delete
-                  </button>
-
-                </div>
-
-              </div>
-            ))
-          )}
-
-        </section>
+              </section>
 
       </main>
     </div>

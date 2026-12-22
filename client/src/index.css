@@ -378,21 +378,32 @@ body {
 
 .complete-button,
 .delete-button {
-  padding: 8px 11px;
-  border-radius: 7px;
+  padding: 9px 14px;
+  border-radius: 8px;
   border: none;
   cursor: pointer;
-  font-size: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: white;
+  display: inline-block;
+  visibility: visible;
+  opacity: 1;
 }
 
 .complete-button {
-  background: #E0F2F1;
-  color: #087F7B;
+  background-color: #238636;
+}
+
+.complete-button:hover {
+  background-color: #196c2e;
 }
 
 .delete-button {
-  background: #FEE2E2;
-  color: #B91C1C;
+  background-color: #dc3545;
+}
+
+.delete-button:hover {
+  background-color: #b02a37;
 }
 
 .empty-state {
