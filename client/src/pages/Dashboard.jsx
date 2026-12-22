@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 function Dashboard() {
@@ -10,30 +10,34 @@ function Dashboard() {
   const [error, setError] = useState("");
   const [currentTime, setCurrentTime] = useState(Date.now());
 
-useEffect(() => {
-  const timer = setInterval(() => {
-    setCurrentTime(Date.now());
-  }, 30000);
-
-  return () => clearInterval(timer);
-}, []);
-
   const user = JSON.parse(localStorage.getItem("user") || "{}");
 
+  // Update current time every 30 seconds
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setCurrentTime(Date.now());
+    }, 30000);
+
+    return () => clearInterval(timer);
+  }, []);
+
+  // Get today's date in YYYY-MM-DD format
   const getToday = () => {
     const today = new Date();
     const year = today.getFullYear();
     const month = String(today.getMonth() + 1).padStart(2, "0");
     const day = String(today.getDate()).padStart(2, "0");
+
     return `${year}-${month}-${day}`;
   };
 
-  const fetchSessions = async () => {
+  // Fetch logged-in user's sessions
+  const fetchSessions = useCallback(async () => {
     try {
       const token = localStorage.getItem("token");
 
       if (!token) {
-        navigate("/login");
+        navigate("/login", { replace: true });
         return;
       }
 
@@ -53,17 +57,19 @@ useEffect(() => {
       }
 
       setSessions(data);
+      setError("");
     } catch (error) {
       setError(error.message);
     } finally {
       setLoading(false);
     }
-  };
+  }, [navigate]);
 
   useEffect(() => {
     fetchSessions();
-  }, []);
+  }, [fetchSessions]);
 
+  // Mark session as Completed or Pending
   const updateStatus = async (session) => {
     try {
       const token = localStorage.getItem("token");
@@ -97,6 +103,7 @@ useEffect(() => {
     }
   };
 
+  // Delete an individual session
   const deleteSession = async (id) => {
     if (!window.confirm("Are you sure you want to delete this session?")) {
       return;
@@ -115,8 +122,10 @@ useEffect(() => {
         }
       );
 
+      const data = await response.json();
+
       if (!response.ok) {
-        throw new Error("Unable to delete session");
+        throw new Error(data.message || "Unable to delete session");
       }
 
       await fetchSessions();
@@ -125,26 +134,49 @@ useEffect(() => {
     }
   };
 
+  // Calculate reminder status
   const getReminderStatus = (session) => {
-    if (session.status === "Completed") return "Completed";
+    if (session.status === "Completed") {
+      return "Completed";
+    }
 
     const datePart = String(session.studyDate).slice(0, 10);
     const [year, month, day] = datePart.split("-").map(Number);
-    const [hour, minute] = session.reminderTime.split(":").map(Number);
+    const [hours, minutes] = session.reminderTime.split(":").map(Number);
 
-    const reminder = new Date(year, month - 1, day, hour, minute);
-   const now = new Date(currentTime);
+    const reminder = new Date(
+      year,
+      month - 1,
+      day,
+      hours,
+      minutes,
+      0
+    );
 
-    if (reminder.getTime() < now.getTime()) return "Overdue";
-    if (reminder.getTime() - now.getTime() <= 60000) return "Due Now";
+    const now = new Date(currentTime);
 
-    return "Upcoming";
+    if (Number.isNaN(reminder.getTime())) {
+      return "Upcoming";
+    }
+
+    if (reminder.getTime() > now.getTime()) {
+      return "Upcoming";
+    }
+
+    if (reminder.toDateString() === now.toDateString()) {
+      return "Due Now";
+    }
+
+    return "Overdue";
   };
 
+  // Today's sessions
   const todaySessions = sessions.filter(
-    (session) => String(session.studyDate).slice(0, 10) === getToday()
+    (session) =>
+      String(session.studyDate).slice(0, 10) === getToday()
   );
 
+  // Overall statistics
   const completedSessions = sessions.filter(
     (session) => session.status === "Completed"
   );
@@ -153,32 +185,38 @@ useEffect(() => {
     (total, session) => total + Number(session.duration),
     0
   );
-  // Today's progress
-const todayCompletedSessions = todaySessions.filter(
-  (session) => session.status === "Completed"
-);
-
-const todayCompletedMinutes = todayCompletedSessions.reduce(
-  (total, session) => total + Number(session.duration),
-  0
-);
-
-const todayProgress =
-  todaySessions.length === 0
-    ? 0
-    : Math.round(
-        (todayCompletedSessions.length / todaySessions.length) * 100
-      );
 
   const progress =
     sessions.length === 0
       ? 0
-      : Math.round((completedSessions.length / sessions.length) * 100);
+      : Math.round(
+          (completedSessions.length / sessions.length) * 100
+        );
 
-  const logout = () => {
+  // Today's progress
+  const todayCompletedSessions = todaySessions.filter(
+    (session) => session.status === "Completed"
+  );
+
+  const todayCompletedMinutes = todayCompletedSessions.reduce(
+    (total, session) => total + Number(session.duration),
+    0
+  );
+
+  const todayProgress =
+    todaySessions.length === 0
+      ? 0
+      : Math.round(
+          (todayCompletedSessions.length / todaySessions.length) * 100
+        );
+
+  // Logout
+  const handleLogout = () => {
     localStorage.removeItem("token");
     localStorage.removeItem("user");
-    navigate("/login");
+    sessionStorage.clear();
+
+    navigate("/login", { replace: true });
   };
 
   if (loading) {
@@ -188,31 +226,40 @@ const todayProgress =
   return (
     <div className="dashboard">
 
+      {/* Header */}
       <header className="dashboard-header">
         <div>
           <h1>Learnora</h1>
           <p>Plan Smart. Learn Better. Achieve More.</p>
         </div>
 
-        <button className="logout-button" onClick={logout}>
+        <button
+          className="logout-button"
+          onClick={handleLogout}
+        >
           Logout
         </button>
       </header>
 
       <main className="dashboard-main">
 
+        {/* Welcome */}
         <section className="welcome-section">
           <div>
             <h2>Welcome back, {user.name || "Student"}!</h2>
             <p>Make today count. Keep moving towards your goals.</p>
           </div>
+
           <button onClick={() => navigate("/add-session")}>
             + Add Study Session
           </button>
         </section>
 
-        {error && <p className="dashboard-error">{error}</p>}
+        {error && (
+          <p className="dashboard-error">{error}</p>
+        )}
 
+        {/* Statistics */}
         <section className="stats-grid">
 
           <div className="stat-card">
@@ -237,32 +284,37 @@ const todayProgress =
 
         </section>
 
+        {/* Today's Progress */}
         <section className="progress-section">
-  <div className="section-heading">
-    <h3>Today's Learning Progress</h3>
-    <span>{todayProgress}% completed</span>
-  </div>
 
-  <div className="progress-track">
-    <div
-      className="progress-fill"
-      style={{ width: `${todayProgress}%` }}
-    ></div>
-  </div>
+          <div className="section-heading">
+            <h3>Today's Learning Progress</h3>
+            <span>{todayProgress}% completed</span>
+          </div>
 
-  <div className="daily-progress-details">
-    <p>
-      <strong>{todayCompletedSessions.length}</strong> of{" "}
-      <strong>{todaySessions.length}</strong> sessions completed
-    </p>
+          <div className="progress-track">
+            <div
+              className="progress-fill"
+              style={{ width: `${todayProgress}%` }}
+            ></div>
+          </div>
 
-    <p>
-      <strong>{todayCompletedMinutes}</strong> study minutes completed today
-    </p>
-  </div>
-</section>
+          <div className="daily-progress-details">
+            <p>
+              <strong>{todayCompletedSessions.length}</strong> of{" "}
+              <strong>{todaySessions.length}</strong> sessions completed
+            </p>
 
+            <p>
+              <strong>{todayCompletedMinutes}</strong> study minutes completed today
+            </p>
+          </div>
+
+        </section>
+
+        {/* Today's Study Schedule */}
         <section className="sessions-section">
+
           <div className="section-heading">
             <h3>Today's Study Schedule</h3>
             <span>{todaySessions.length} sessions</span>
@@ -276,19 +328,20 @@ const todayProgress =
           ) : (
             todaySessions.map((session) => (
               <div className="session-card" key={session._id}>
+
                 <div className="session-info">
                   <h4>{session.subject}</h4>
                   <p>{session.topic}</p>
                   <p>
                     {session.reminderTime} · {session.duration} minutes
                   </p>
+
+                  <span className="status">
+                    {getReminderStatus(session)}
+                  </span>
                 </div>
 
                 <div className="session-actions">
-                  <span className={`status ${getReminderStatus(session)
-                    .toLowerCase().replace(" ", "-")}`}>
-                    {getReminderStatus(session)}
-                  </span>
 
                   <button
                     className="complete-button"
@@ -301,7 +354,9 @@ const todayProgress =
 
                   <button
                     className="edit-button"
-                    onClick={() => navigate(`/edit-session/${session._id}`)}
+                    onClick={() =>
+                      navigate(`/edit-session/${session._id}`)
+                    }
                   >
                     Edit
                   </button>
@@ -312,22 +367,33 @@ const todayProgress =
                   >
                     Delete
                   </button>
+
                 </div>
+
               </div>
             ))
           )}
+
         </section>
 
+        {/* All Study Sessions */}
         <section className="sessions-section">
+
           <h3>All Study Sessions</h3>
 
           {sessions.length === 0 ? (
-            <p className="empty-state">Your study planner is empty.</p>
+            <p className="empty-state">
+              Your study planner is empty.
+            </p>
           ) : (
             sessions.map((session) => (
               <div className="session-card" key={session._id}>
+
                 <div className="session-info">
-                  <h4>{session.subject} – {session.topic}</h4>
+                  <h4>
+                    {session.subject} – {session.topic}
+                  </h4>
+
                   <p>
                     {new Date(session.studyDate).toLocaleDateString()}
                     {" · "}
@@ -336,27 +402,33 @@ const todayProgress =
                 </div>
 
                 <div className="session-actions">
-  <span className={`status ${session.status.toLowerCase()}`}>
-    {session.status}
-  </span>
 
-  <button
-    className="edit-button"
-    onClick={() => navigate(`/edit-session/${session._id}`)}
-  >
-    Edit
-  </button>
+                  <span className={`status ${session.status.toLowerCase()}`}>
+                    {session.status}
+                  </span>
 
-  <button
-    className="delete-button"
-    onClick={() => deleteSession(session._id)}
-  >
-    Delete
-  </button>
-</div>
+                  <button
+                    className="edit-button"
+                    onClick={() =>
+                      navigate(`/edit-session/${session._id}`)
+                    }
+                  >
+                    Edit
+                  </button>
+
+                  <button
+                    className="delete-button"
+                    onClick={() => deleteSession(session._id)}
+                  >
+                    Delete
+                  </button>
+
+                </div>
+
               </div>
             ))
           )}
+
         </section>
 
       </main>
