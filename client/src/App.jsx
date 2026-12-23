@@ -11,6 +11,9 @@ import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import AddSession from "./pages/AddSession";
 import ProtectedRoute from "./ProtectedRoute";
+import Statistics from "./pages/Statistics";
+import FocusTimer from "./pages/FocusTimer";
+import WeeklyPlanner from "./pages/WeeklyPlanner";
 
 function App() {
   return (
@@ -26,6 +29,9 @@ function App() {
           <Route path="/dashboard" element={<Dashboard />} />
           <Route path="/add-session" element={<AddSession />} />
           <Route path="/edit-session/:id" element={<AddSession />} />
+          <Route path="/statistics" element={<Statistics />} />
+         <Route path="/focus-timer" element={<FocusTimer />} />
+         <Route path="/weekly-planner" element={<WeeklyPlanner />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />
