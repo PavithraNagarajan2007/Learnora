@@ -1243,4 +1243,639 @@ body {
   }
 }
 
+/* Learnora Smart Study Coach */
+
+.smart-coach-page {
+  min-height: 100vh;
+  background: #f7f3ed;
+  color: #30243a;
+}
+
+.smart-coach-main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 35px 25px;
+}
+
+.smart-coach-hero {
+  background: linear-gradient(135deg, #6d5578, #897394);
+  color: white;
+  padding: 35px;
+  border-radius: 18px;
+  margin-bottom: 25px;
+}
+
+.smart-coach-hero h2 {
+  font-size: 27px;
+  margin-bottom: 10px;
+}
+
+.smart-coach-hero p {
+  color: #f0e9f1;
+  line-height: 1.6;
+}
+
+.smart-coach-card {
+  background: #fffdf9;
+  border: 1px solid #e8dfd5;
+  border-radius: 14px;
+  padding: 23px;
+  margin-bottom: 20px;
+}
+
+.smart-coach-card h3 {
+  color: #6d5578;
+  margin-bottom: 15px;
+}
+
+.smart-coach-recommendation {
+  background: #f0e9f1;
+  border-radius: 11px;
+  padding: 17px;
+  margin: 12px 0;
+}
+
+.smart-coach-recommendation h4 {
+  color: #30243a;
+  margin-bottom: 7px;
+}
+
+.smart-coach-recommendation p {
+  color: #756b78;
+  font-size: 13px;
+  margin-top: 6px;
+}
+
+.smart-coach-button {
+  background: #6d5578;
+  color: white;
+  border: none;
+  padding: 11px 17px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 12px;
+}
+
+.smart-coach-button:hover {
+  opacity: 0.88;
+}
+
+.smart-coach-insight {
+  border-left: 4px solid #6d5578;
+  padding: 13px 16px;
+  background: #f7f3ed;
+  border-radius: 7px;
+  margin: 12px 0;
+}
+
+.smart-coach-insight p {
+  color: #756b78;
+  font-size: 14px;
+  margin-top: 5px;
+}
+
+@media (max-width: 600px) {
+  .smart-coach-main {
+    padding: 22px 15px;
+  }
+
+  .smart-coach-hero {
+    padding: 25px 20px;
+  }
+
+  .smart-coach-hero h2 {
+    font-size: 22px;
+  }
+}
+
+/* =================================
+   LEARNORA - PROFESSIONAL DASHBOARD
+================================= */
+
+.dashboard {
+  min-height: 100vh;
+  background: #f7f3ed;
+  color: #30243a;
+}
+
+.dashboard-header {
+  background: #fffdf9;
+  color: #30243a;
+  padding: 20px 5%;
+  border-bottom: 1px solid #e8dfd5;
+  box-shadow: 0 3px 15px rgba(48, 36, 58, 0.04);
+}
+
+.dashboard-header h1 {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -1px;
+  color: #6d5578;
+}
+
+.dashboard-header p {
+  color: #756b78;
+}
+
+.dashboard-header button {
+  background: #6d5578;
+  border-radius: 9px;
+  padding: 11px 18px;
+}
+
+.logout-button {
+  background: #fffdf9;
+  border: 1px solid #e8dfd5;
+  color: #6d5578;
+}
+
+.dashboard-main {
+  max-width: 1250px;
+  padding: 38px 28px;
+}
+
+.welcome-section {
+  background: linear-gradient(120deg, #6d5578, #927ca0);
+  padding: 30px;
+  border-radius: 18px;
+  color: white;
+  margin-bottom: 28px;
+  box-shadow: 0 8px 24px rgba(109, 85, 120, 0.12);
+}
+
+.welcome-section h2 {
+  color: white;
+  font-size: 25px;
+}
+
+.welcome-section p {
+  color: #f0e9f1;
+}
+
+.dashboard-main-actions {
+  gap: 10px;
+}
+
+.dashboard-action-primary {
+  background: #fffdf9;
+  color: #6d5578;
+  border: 1px solid #fffdf9;
+}
+
+.dashboard-action-primary:hover {
+  background: #f0e9f1;
+}
+
+.dashboard-action-outline {
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.dashboard-action-outline:hover {
+  background: rgba(255, 255, 255, 0.23);
+}
+
+.stats-grid {
+  gap: 18px;
+  margin-bottom: 25px;
+}
+
+.stat-card {
+  background: #fffdf9;
+  border: 1px solid #e8dfd5;
+  border-radius: 15px;
+  padding: 24px;
+  box-shadow: 0 4px 16px rgba(48, 36, 58, 0.035);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 9px 22px rgba(48, 36, 58, 0.07);
+}
+
+.stat-card span {
+  color: #756b78;
+  font-weight: 500;
+}
+
+.stat-card h2 {
+  color: #6d5578;
+  font-size: 30px;
+}
+
+.progress-section,
+.sessions-section {
+  background: #fffdf9;
+  border: 1px solid #e8dfd5;
+  border-radius: 15px;
+  padding: 24px;
+  margin-bottom: 24px;
+  box-shadow: 0 4px 16px rgba(48, 36, 58, 0.035);
+}
+
+.sessions-section > h3,
+.section-heading h3 {
+  color: #30243a;
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, #6d5578, #aa91b5);
+}
+
+.progress-track {
+  background: #f0e9f1;
+}
+
+.daily-progress-details strong {
+  color: #6d5578;
+}
+
+.daily-goal-controls input {
+  border-color: #e8dfd5;
+  border-radius: 9px;
+}
+
+.goal-message {
+  color: #6d5578;
+}
+
+.session-card {
+  background: #fffdf9;
+  border: 1px solid #e8dfd5;
+  border-radius: 12px;
+  padding: 20px;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.session-card:hover {
+  border-color: #c8b8ce;
+  transform: translateY(-2px);
+}
+
+.session-info h4 {
+  color: #30243a;
+  font-size: 16px;
+}
+
+.session-info p {
+  color: #756b78;
+}
+
+.complete-button {
+  background: #547b65;
+}
+
+.edit-button {
+  background: #f0e9f1;
+  color: #6d5578;
+  border-color: #e0d4e4;
+}
+
+.edit-button:hover {
+  background: #6d5578;
+  color: white;
+}
+
+.delete-button {
+  background: #b85d63;
+}
+
+.empty-state {
+  background: #f7f3ed;
+  border: 1px dashed #d8cbdc;
+  border-radius: 13px;
+  padding: 35px;
+}
+
+.empty-state h3 {
+  color: #6d5578;
+}
+
+.session-search-controls input,
+.session-search-controls select {
+  background: #fffdf9;
+  border-color: #e8dfd5;
+  border-radius: 9px;
+}
+
+.dashboard-error {
+  background: #fff0ef;
+  border: 1px solid #f1d1ce;
+  border-radius: 9px;
+  padding: 12px;
+}
+
+@media (max-width: 768px) {
+  .dashboard-header {
+    padding: 18px 20px;
+  }
+
+  .dashboard-main {
+    padding: 22px 15px;
+  }
+
+  .welcome-section {
+    padding: 23px 18px;
+    align-items: flex-start;
+  }
+
+  .dashboard-main-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .dashboard-main-actions button {
+    width: 100%;
+  }
+
+  .stats-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .session-card {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .session-actions {
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 420px) {
+  .stats-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =================================
+   LEARNORA FIXED SIDEBAR
+================================= */
+
+.dashboard {
+  display: flex;
+  min-height: 100vh;
+  background: #f7f3ed;
+  color: #30243a;
+}
+
+.dashboard-sidebar {
+  width: 255px;
+  height: 100vh;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  padding: 28px 18px;
+  background: #fffdf9;
+  border-right: 1px solid #e8dfd5;
+}
+
+.sidebar-brand {
+  padding: 0 12px 32px;
+  border-bottom: 1px solid #e8dfd5;
+}
+
+.sidebar-brand h2 {
+  color: #6d5578;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.sidebar-brand p {
+  color: #756b78;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 25px;
+}
+
+.sidebar-label {
+  color: #a096a3;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  margin: 15px 12px 8px;
+}
+
+.sidebar-link {
+  width: 100%;
+  text-align: left;
+  padding: 13px 14px;
+  border: none;
+  border-radius: 9px;
+  background: transparent;
+  color: #756b78;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+  background: #f0e9f1;
+  color: #6d5578;
+}
+
+.sidebar-bottom {
+  margin-top: auto;
+  padding: 18px 10px 5px;
+  border-top: 1px solid #e8dfd5;
+}
+
+.sidebar-bottom p {
+  color: #918795;
+  font-size: 12px;
+  margin-bottom: 15px;
+}
+
+.sidebar-logout {
+  width: 100%;
+  padding: 12px;
+  background: #fff0ef;
+  color: #b85d63;
+  border: none;
+  border-radius: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sidebar-logout:hover {
+  background: #fbe1df;
+}
+
+/* Main Content */
+
+.dashboard-main {
+  width: calc(100% - 255px);
+  max-width: none;
+  margin-left: 255px;
+  padding: 32px 38px;
+}
+
+.dashboard-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 28px;
+}
+
+.dashboard-topbar h1 {
+  color: #30243a;
+  font-size: 27px;
+  font-weight: 800;
+}
+
+.dashboard-topbar p {
+  color: #756b78;
+  margin-top: 5px;
+}
+
+.dashboard-topbar button {
+  flex-shrink: 0;
+}
+
+.mobile-menu-button,
+.sidebar-overlay {
+  display: none;
+}
+
+/* Mobile Layout */
+
+@media (max-width: 768px) {
+  .dashboard-sidebar {
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+  }
+
+  .dashboard-sidebar.sidebar-open {
+    transform: translateX(0);
+  }
+
+  .sidebar-overlay {
+    display: block;
+    position: fixed;
+    inset: 0;
+    z-index: 999;
+    background: rgba(35, 25, 40, 0.35);
+  }
+
+  .mobile-menu-button {
+    display: block;
+    position: fixed;
+    top: 15px;
+    left: 15px;
+    z-index: 1001;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #e8dfd5;
+    border-radius: 9px;
+    background: #fffdf9;
+    color: #6d5578;
+    font-size: 22px;
+    cursor: pointer;
+  }
+
+  .dashboard-main {
+    width: 100%;
+    margin-left: 0;
+    padding: 75px 18px 25px;
+  }
+
+  .dashboard-topbar {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .dashboard-topbar h1 {
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 420px) {
+  .dashboard-main {
+    padding-left: 13px;
+    padding-right: 13px;
+  }
+}
+
+
+/* =================================
+   LEARNORA SHARED LAYOUT FIX
+================================= */
+
+.app-layout-content {
+  flex: 1;
+  min-width: 0;
+  width: auto;
+  margin-left: 255px;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+/* Dashboard content alignment */
+.dashboard-page .dashboard-main {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px 38px;
+  box-sizing: border-box;
+}
+
+/* All protected pages */
+.app-layout-content > * {
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+@media (max-width: 768px) {
+  .app-layout-content {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .dashboard-page .dashboard-main {
+    width: 100%;
+    max-width: 100%;
+    padding: 75px 18px 25px;
+  }
+}
+/* Weekly Planner Layout Fix */
+
+.app-layout-content .dashboard-container {
+  width: 100%;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 32px 38px;
+  box-sizing: border-box;
+}
+
+.app-layout-content .dashboard-container .dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 28px;
+}
+
+@media (max-width: 768px) {
+  .app-layout-content .dashboard-container {
+    padding: 75px 18px 25px;
+  }
+}
+
+
 

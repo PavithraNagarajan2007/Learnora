@@ -1,10 +1,8 @@
-
 import { useCallback, useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 
 function Dashboard() {
   const navigate = useNavigate();
-
   const [sessions, setSessions] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
@@ -268,339 +266,293 @@ const updateDailyGoal = (value) => {
     return <div className="dashboard-loading">Loading Learnora...</div>;
   }
 
-  return (
-    <div className="dashboard">
+return (
+  <div className="dashboard-page">
+    <main className="dashboard-main">
+      <header className="dashboard-topbar">
+        <div>
+          <h1>Dashboard</h1>
+          <p>Your personal learning overview</p>
+        </div>
 
-     <header className="dashboard-header">
-  <div>
-    <h1>Learnora</h1>
-    <p>Plan Smart. Learn Better. Achieve More.</p>
-  </div>
+        <button
+          className="dashboard-action-primary"
+          onClick={() => navigate("/add-session")}
+        >
+          + Add Study Session
+        </button>
+      </header>
 
-  <div className="dashboard-header-actions">
-    <button
-      className="dashboard-action-outline"
-      onClick={() => navigate("/statistics")}
-    >
-      Study Statistics
-    </button>
-
-    <button
-      className="logout-button"
-      onClick={handleLogout}
-    >
-      Logout
-    </button>
-  </div>
-</header>
-
-      <main className="dashboard-main">
-
+      {/* Welcome */}
       <section className="welcome-section">
-  <div>
-    <h2>Welcome back, Pavithra!</h2>
-    <p>Make today count. Keep moving towards your goals.</p>
-  </div>
+        <div>
+          <h2>Welcome back, Pavithra! 👋</h2>
+          <p>Make today count. Keep moving towards your goals.</p>
+        </div>
 
-  <div className="dashboard-main-actions">
-    <button
-      className="dashboard-action-primary"
-      onClick={() => navigate("/add-session")}
-    >
-      + Add Study Session
-    </button>
+      </section>
 
-    <button
-      className="dashboard-action-outline"
-      onClick={() => navigate("/weekly-planner")}
-    >
-      Weekly Study Planner
-    </button>
+      {error && (
+        <p className="dashboard-error">{error}</p>
+      )}
 
-    <button
-      className="dashboard-action-outline"
-      onClick={() => navigate("/focus-timer")}
-    >
-      Focus Timer
-    </button>
-  </div>
-</section>
+      {/* Statistics */}
+      <section className="stats-grid">
+        <div className="stat-card">
+          <span>Total Sessions</span>
+          <h2>{sessions.length}</h2>
+        </div>
 
-        {error && (
-          <p className="dashboard-error">{error}</p>
-        )}
+        <div className="stat-card">
+          <span>Completed Sessions</span>
+          <h2>{completedSessions.length}</h2>
+        </div>
 
-        {/* Statistics */}
-        <section className="stats-grid">
-          <div className="stat-card">
-            <span>Total Sessions</span>
-            <h2>{sessions.length}</h2>
-          </div>
+        <div className="stat-card">
+          <span>Study Minutes</span>
+          <h2>{completedMinutes}</h2>
+        </div>
 
-          <div className="stat-card">
-            <span>Completed Sessions</span>
-            <h2>{completedSessions.length}</h2>
-          </div>
+        <div className="stat-card">
+          <span>Overall Progress</span>
+          <h2>{progress}%</h2>
+        </div>
+      </section>
 
-          <div className="stat-card">
-            <span>Study Minutes</span>
-            <h2>{completedMinutes}</h2>
-          </div>
+      {/* Daily Progress and Goal */}
+      <section className="progress-section combined-progress">
+        <h3>Today's Learning Progress</h3>
 
-          <div className="stat-card">
-            <span>Overall Progress</span>
-            <h2>{progress}%</h2>
-          </div>
-        </section>
-{/* Combined Daily Progress and Goal */}
-<section className="progress-section combined-progress">
-  <h3>Today's Learning Progress</h3>
-
-  <div className="combined-progress-grid">
-    <div>
-      <div className="section-heading">
-        <h4>Session Progress</h4>
-        <span>{todayProgress}%</span>
-      </div>
-
-      <div className="progress-track">
-        <div
-          className="progress-fill"
-          style={{ width: `${todayProgress}%` }}
-        ></div>
-      </div>
-
-      <div className="daily-progress-details">
-        <p>
-          <strong>{todayCompletedSessions.length}</strong> of{" "}
-          <strong>{todaySessions.length}</strong> sessions completed
-        </p>
-
-        <p>
-          <strong>{todayCompletedMinutes}</strong> study minutes completed
-        </p>
-      </div>
-    </div>
-
-    <div>
-      <div className="section-heading">
-        <h4>Daily Study Goal 🎯</h4>
-        <span>{goalProgress}% achieved</span>
-      </div>
-
-      <div className="daily-goal-controls">
-        <label htmlFor="dailyGoal">Daily target (minutes)</label>
-
-        <input
-          id="dailyGoal"
-          type="number"
-          min="1"
-          max="1440"
-          value={dailyGoal}
-          onChange={(event) => {
-            const value = Number(event.target.value);
-
-            if (value >= 1 && value <= 1440) {
-              updateDailyGoal(value);
-            }
-          }}
-        />
-      </div>
-
-      <div className="progress-track">
-        <div
-          className="progress-fill"
-          style={{ width: `${goalProgress}%` }}
-        ></div>
-      </div>
-
-      <div className="daily-progress-details">
-        <p>
-          <strong>{todayCompletedMinutes}</strong> / {dailyGoal} minutes
-        </p>
-
-        <p>
-          <strong>{remainingMinutes}</strong> minutes remaining
-        </p>
-      </div>
-
-      <p className="goal-message">
-        {goalProgress >= 100
-          ? "Amazing! You achieved your daily study goal! 🎉"
-          : "Keep going! Every minute brings you closer to your goal."}
-      </p>
-    </div>
-  </div>
-</section>
-
-        {/* Today's Schedule */}
-        <section className="sessions-section">
-          <div className="section-heading">
-            <h3>Today's Study Schedule</h3>
-            <span>{todaySessions.length} sessions</span>
-          </div>
-
-          {todaySessions.length === 0 ? (
-            <div className="empty-state">
-              <h3>Start your first study session!</h3>
-<p>Create your study plan and make today productive.</p>
-<button
-  className="dashboard-action-primary"
-  onClick={() => navigate("/add-session")}
->
-  + Create First Session
-</button>
+        <div className="combined-progress-grid">
+          <div>
+            <div className="section-heading">
+              <h4>Session Progress</h4>
+              <span>{todayProgress}%</span>
             </div>
-          ) : (
-            todaySessions.map((session) => (
-              <div className="session-card" key={session._id}>
-                <div className="session-info">
-                  <h4>{session.subject}</h4>
-                  <p>{session.topic}</p>
-                  <p>
-                    {session.reminderTime} · {session.duration} minutes
-                  </p>
 
-                  <div>
-                    <span className="status">
-                      {session.status || "Pending"}
-                    </span>
+            <div className="progress-track">
+              <div
+                className="progress-fill"
+                style={{ width: `${todayProgress}%` }}
+              />
+            </div>
 
-                    {session.status !== "Completed" && (
-                      <span className="status">
-                        {getReminderStatus(session)}
-                      </span>
-                    )}
-                  </div>
-                </div>
+            <div className="daily-progress-details">
+              <p>
+                <strong>{todayCompletedSessions.length}</strong> of{" "}
+                <strong>{todaySessions.length}</strong> sessions completed
+              </p>
+              <p>
+                <strong>{todayCompletedMinutes}</strong> study minutes completed
+              </p>
+            </div>
+          </div>
 
-                <div className="session-actions">
-                  <button
-                    className="complete-button"
-                    onClick={() => updateStatus(session)}
-                  >
-                    {session.status === "Completed"
-                      ? "Undo"
-                      : "Mark Completed"}
-                  </button>
+          <div>
+            <div className="section-heading">
+              <h4>Daily Study Goal 🎯</h4>
+              <span>{goalProgress}% achieved</span>
+            </div>
 
-                  <button
-                    className="edit-button"
-                    onClick={() =>
-                      navigate(`/edit-session/${session._id}`)
-                    }
-                  >
-                    Edit
-                  </button>
+            <div className="daily-goal-controls">
+              <label htmlFor="dailyGoal">Daily target (minutes)</label>
+              <input
+                id="dailyGoal"
+                type="number"
+                min="1"
+                max="1440"
+                value={dailyGoal}
+                onChange={(event) => {
+                  const value = Number(event.target.value);
+                  if (value >= 1 && value <= 1440) {
+                    updateDailyGoal(value);
+                  }
+                }}
+              />
+            </div>
 
-                  <button
-                    className="delete-button"
-                    onClick={() => deleteSession(session._id)}
-                  >
-                    Delete
-                  </button>
-                </div>
-              </div>
-            ))
-          )}
-        </section>
+            <div className="progress-track">
+              <div
+                className="progress-fill"
+                style={{ width: `${goalProgress}%` }}
+              />
+            </div>
 
+            <div className="daily-progress-details">
+              <p>
+                <strong>{todayCompletedMinutes}</strong> / {dailyGoal} minutes
+              </p>
+              <p>
+                <strong>{remainingMinutes}</strong> minutes remaining
+              </p>
+            </div>
 
-        {/* All Sessions: Search and Filter */}
-        <section className="sessions-section">
-          <h3>All Study Sessions</h3>
+            <p className="goal-message">
+              {goalProgress >= 100
+                ? "Amazing! You achieved your daily study goal! 🎉"
+                : "Keep going! Every minute brings you closer to your goal."}
+            </p>
+          </div>
+        </div>
+      </section>
 
-          <div className="session-search-controls">
-            <input
-              type="text"
-              placeholder="Search by subject or topic..."
-              value={searchTerm}
-              onChange={(event) => setSearchTerm(event.target.value)}
-            />
+      {/* Today's Schedule */}
+      <section className="sessions-section">
+        <div className="section-heading">
+          <h3>Today's Study Schedule</h3>
+          <span>{todaySessions.length} sessions</span>
+        </div>
 
-            <select
-              value={statusFilter}
-              onChange={(event) => setStatusFilter(event.target.value)}
+        {todaySessions.length === 0 ? (
+          <div className="empty-state">
+            <h3>Start your first study session!</h3>
+            <p>Create your study plan and make today productive.</p>
+            <button
+              className="dashboard-action-primary"
+              onClick={() => navigate("/add-session")}
             >
-              <option value="All">All Sessions</option>
-              <option value="Pending">Pending</option>
-              <option value="Completed">Completed</option>
-              <option value="Overdue">Overdue</option>
-            </select>
+              + Create First Session
+            </button>
           </div>
+        ) : (
+          todaySessions.map((session) => (
+            <div className="session-card" key={session._id}>
+              <div className="session-info">
+                <h4>{session.subject}</h4>
+                <p>{session.topic}</p>
+                <p>
+                  {session.reminderTime} · {session.duration} minutes
+                </p>
 
-          {sessions.length === 0 ? (
-            <div className="empty-state">
-              <h3>Your study planner is empty.</h3>
-              <p>Add your first study session to get started.</p>
-            </div>
-          ) : filteredSessions.length === 0 ? (
-            <div className="empty-state">
-              <h3>No matching sessions found</h3>
-              <p>Try another search term or filter.</p>
-            </div>
-          ) : (
-            filteredSessions.map((session) => (
-              <div className="session-card" key={session._id}>
-                <div className="session-info">
-                  <h4>{session.subject} – {session.topic}</h4>
-
-                  <p>
-                    {new Date(session.studyDate).toLocaleDateString()}
-                    {" · "}
-                    {session.duration} minutes
-                  </p>
-
-                  <div>
+                <div>
+                  <span className="status">
+                    {session.status || "Pending"}
+                  </span>
+                  {session.status !== "Completed" && (
                     <span className="status">
-                      {session.status || "Pending"}
+                      {getReminderStatus(session)}
                     </span>
-
-                    {session.status !== "Completed" && (
-                      <span className="status">
-                        {getReminderStatus(session)}
-                      </span>
-                    )}
-                  </div>
-                </div>
-
-                <div className="session-actions">
-                  <button
-                    type="button"
-                    className="complete-button"
-                    onClick={() => updateStatus(session)}
-                  >
-                    {session.status === "Completed"
-                      ? "Undo"
-                      : "Mark Completed"}
-                  </button>
-
-                  <button
-                    type="button"
-                    className="edit-button"
-                    onClick={() =>
-                      navigate(`/edit-session/${session._id}`)
-                    }
-                  >
-                    Edit
-                  </button>
-
-                  <button
-                    type="button"
-                    className="delete-button"
-                    onClick={() => deleteSession(session._id)}
-                  >
-                    Delete
-                  </button>
+                  )}
                 </div>
               </div>
-            ))
-          )}
-        </section>
 
-      </main>
-    </div>
-  );
+              <div className="session-actions">
+                <button
+                  className="complete-button"
+                  onClick={() => updateStatus(session)}
+                >
+                  {session.status === "Completed" ? "Undo" : "Mark Completed"}
+                </button>
+
+                <button
+                  className="edit-button"
+                  onClick={() => navigate(`/edit-session/${session._id}`)}
+                >
+                  Edit
+                </button>
+
+                <button
+                  className="delete-button"
+                  onClick={() => deleteSession(session._id)}
+                >
+                  Delete
+                </button>
+              </div>
+            </div>
+          ))
+        )}
+      </section>
+
+      {/* All Sessions */}
+      <section className="sessions-section">
+        <h3>All Study Sessions</h3>
+
+        <div className="session-search-controls">
+          <input
+            type="text"
+            placeholder="Search by subject or topic..."
+            value={searchTerm}
+            onChange={(event) => setSearchTerm(event.target.value)}
+          />
+
+          <select
+            value={statusFilter}
+            onChange={(event) => setStatusFilter(event.target.value)}
+          >
+            <option value="All">All Sessions</option>
+            <option value="Pending">Pending</option>
+            <option value="Completed">Completed</option>
+            <option value="Overdue">Overdue</option>
+          </select>
+        </div>
+
+        {sessions.length === 0 ? (
+          <div className="empty-state">
+            <h3>Your study planner is empty.</h3>
+            <p>Add your first study session to get started.</p>
+          </div>
+        ) : filteredSessions.length === 0 ? (
+          <div className="empty-state">
+            <h3>No matching sessions found</h3>
+            <p>Try another search term or filter.</p>
+          </div>
+        ) : (
+          filteredSessions.map((session) => (
+            <div className="session-card" key={session._id}>
+              <div className="session-info">
+                <h4>{session.subject} – {session.topic}</h4>
+                <p>
+                  {new Date(session.studyDate).toLocaleDateString()}
+                  {" · "}
+                  {session.duration} minutes
+                </p>
+
+                <div>
+                  <span className="status">
+                    {session.status || "Pending"}
+                  </span>
+                  {session.status !== "Completed" && (
+                    <span className="status">
+                      {getReminderStatus(session)}
+                    </span>
+                  )}
+                </div>
+              </div>
+
+              <div className="session-actions">
+                <button
+                  type="button"
+                  className="complete-button"
+                  onClick={() => updateStatus(session)}
+                >
+                  {session.status === "Completed" ? "Undo" : "Mark Completed"}
+                </button>
+
+                <button
+                  type="button"
+                  className="edit-button"
+                  onClick={() => navigate(`/edit-session/${session._id}`)}
+                >
+                  Edit
+                </button>
+
+                <button
+                  type="button"
+                  className="delete-button"
+                  onClick={() => deleteSession(session._id)}
+                >
+                  Delete
+                </button>
+              </div>
+            </div>
+          ))
+        )}
+      </section>
+
+    </main>
+  </div>
+);
+
 }
 
 export default Dashboard;
