@@ -34,7 +34,7 @@ function AddSession() {
         }
 
         const response = await fetch(
-          `http://localhost:5000/api/sessions/${id}`,
+          `https://learnora-ff1w.onrender.com/api/sessions/${id}`,
           {
             headers: {
               Authorization: `Bearer ${token}`

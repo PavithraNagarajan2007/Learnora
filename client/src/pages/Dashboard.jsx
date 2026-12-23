@@ -46,7 +46,7 @@ function Dashboard() {
       }
 
       const response = await fetch(
-        "http://localhost:5000/api/sessions",
+        "https://learnora-ff1w.onrender.com/api/sessions",
         {
           headers: {
             Authorization: `Bearer ${token}`
@@ -111,7 +111,7 @@ function Dashboard() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/sessions/${session._id}`,
+`https://learnora-ff1w.onrender.com/api/sessions/${session._id}`,
         {
           method: "PUT",
           headers: {
@@ -149,7 +149,7 @@ function Dashboard() {
       const token = localStorage.getItem("token");
 
       const response = await fetch(
-        `http://localhost:5000/api/sessions/${id}`,
+        `https://learnora-ff1w.onrender.com/api/sessions/${id}`,
         {
           method: "DELETE",
           headers: {

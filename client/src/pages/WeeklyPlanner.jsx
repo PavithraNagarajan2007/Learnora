@@ -34,7 +34,7 @@ function WeeklyPlanner() {
         const token = localStorage.getItem("token");
 
         const response = await fetch(
-          "http://localhost:5000/api/sessions",
+         "https://learnora-ff1w.onrender.com/api/sessions",
           {
             headers: {
               Authorization: `Bearer ${token}`,

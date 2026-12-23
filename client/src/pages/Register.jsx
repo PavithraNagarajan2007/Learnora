@@ -42,7 +42,7 @@ function Register() {
       setLoading(true);
 
       const response = await fetch(
-        "http://localhost:5000/api/auth/register",
+        "https://learnora-ff1w.onrender.com/api/auth/register",
         {
           method: "POST",
           headers: {
